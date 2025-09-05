@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Participación - Otoño en Equilibrio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        .form-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .header p {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        .intro-text {
+            text-align: justify;
+            margin-bottom: 2rem;
+            color: #4b5563;
+        }
+        .quote {
+            text-align: center;
+            font-style: italic;
+            color: #f59e0b;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .form-section {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+        .form-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        input[type="text"], input[type="email"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .radio-group input, .checkbox-group input {
+            margin-right: 0.5rem;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #f59e0b;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .submit-button:hover {
+            background-color: #d97706;
+        }
+        #message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            display: none;
+        }
+        .success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="header">
+            <h1 class="text-4xl font-bold text-gray-800">Formulario de Participación Terapistas y Facilitadores Holísticos</h1>
+            <h2 class="text-2xl font-semibold text-gray-700 mt-2">Otoño en Equilibrio</h2>
+            <p class="text-lg text-gray-600 mt-1">Feria de Salud & Bienestar – 27 y 28 de septiembre 2025</p>
+        </div>
+
+        <div class="intro-text space-y-4 text-justify">
+            <p>Gracias por tu interés en participar y ofrendar tu servicio en la Feria de Salud & Bienestar. Juntos co-creamos este fin de semana donde nos reunimos a compartir lo bueno en FAMILIA.</p>
+            <p>Nos alegra mucho contar con personas como tú, dispuestas a compartir su medicina y acompañar a la comunidad en este espacio de cuidado y conexión.</p>
+            <p>La participación estará sujeta a la disponibilidad de horarios y espacios, así como a la diversidad de ofrendas que se reúnan para este encuentro. Nuestro propósito es ofrecer a la comunidad un fin de semana lleno de experiencias que promuevan el bienestar, la conciencia y el regalo de dedicarse tiempo a su salud.</p>
+            <p>Una vez recibamos tu pre-inscripción con este formulario y completemos esta etapa de convocatoria, te confirmaremos si es posible tu participación, siguiendo el orden de las solicitudes recibidas.</p>
+        </div>
+
+        <blockquote class="quote">💛 Gracias por tu disposición a sumar tu energía a este círculo.</blockquote>
+        
+        <form id="participationForm" class="space-y-6">
+
+            <!-- Sección 1 – Datos Generales -->
+            <div class="form-section">
+                <h3>Sección 1 – Datos Generales</h3>
+                <div class="form-group">
+                    <label for="nombre_completo">1. Nombre completo</label>
+                    <input type="text" id="nombre_completo" name="nombre_completo" required class="rounded-lg shadow-sm">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">2. Teléfono / WhatsApp</label>
+                    <input type="tel" id="telefono" name="telefono" required class="rounded-lg shadow-sm">
+                </div>
+                <div class="form-group">
+                    <label for="email">3. Correo electrónico</label>
+                    <input type="email" id="email" name="email" required class="rounded-lg shadow-sm">
+                </div>
+                <div class="form-group">
+                    <label for="redes">4. Instagram y/o página web</label>
+                    <input type="text" id="redes" name="redes" class="rounded-lg shadow-sm">
+                </div>
+            </div>
+
+            <!-- Sección 2 – Sobre tu servicio / actividad -->
+            <div class="form-section">
+                <h3>Sección 2 – Sobre tu servicio / actividad</h3>
+                <div class="form-group">
+                    <label for="servicio">5. ¿Qué tipo de servicio o experiencia ofreces y quisieras ofrendar a la comunidad? (ej: terapia individual, clase grupal, sanación energética, masaje, yoga, meditación, etc.)</label>
+                    <input type="text" id="servicio" name="servicio" required class="rounded-lg shadow-sm">
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">6. Describe tu servicio/actividad brevemente (en qué consiste, beneficios, enfoque)</label>
+                    <textarea id="descripcion" name="descripcion" required class="rounded-lg shadow-sm"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>7. ¿Tu servicio es individual o grupal?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="tipo_servicio" value="Individual 30 minutos por sesión"> Individual 30 minutos por sesión</label>
+                        <label><input type="checkbox" name="tipo_servicio" value="Individual 40 minutos por sesión"> Individual 40 minutos por sesión</label>
+                        <label><input type="checkbox" name="tipo_servicio" value="Grupal 1 hora"> Grupal 1 hora</label>
+                        <label><input type="checkbox" name="tipo_servicio" value="Grupal 1.5 horas"> Grupal 1.5 horas</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 3 – Disponibilidad horaria -->
+            <div class="form-section">
+                <h3>Sección 3 – Disponibilidad horaria</h3>
+                <div class="form-group">
+                    <label>8. Elige tu disponibilidad para los siguientes turnos:</label>
+                    <div class="checkbox-group">
+                        <strong class="font-bold">Sábado</strong>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Sábado - Día completo (8am a 8pm)"> Sábado - Día completo (8am a 8pm)</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Sábado - 8am a 10am"> Sábado - 8am a 10am</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Sábado - 10am a 12pm"> Sábado - 10am a 12pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Sábado - 12pm a 2pm"> Sábado - 12pm a 2pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Sábado - 2pm a 4pm"> Sábado - 2pm a 4pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Sábado - 4pm a 6pm"> Sábado - 4pm a 6pm</label>
+                        <strong class="font-bold mt-4">Domingo</strong>
+                        <p class="text-sm text-gray-500">Sesiones individuales:</p>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Individual 8am a 10am"> Domingo - Individual 8am a 10am</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Individual 10am a 12pm"> Domingo - Individual 10am a 12pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Individual 12pm a 2pm"> Domingo - Individual 12pm a 2pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Individual 2pm a 4pm"> Domingo - Individual 2pm a 4pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Individual 4pm a 6pm"> Domingo - Individual 4pm a 6pm</label>
+                        <p class="text-sm text-gray-500 mt-2">Sesiones grupales:</p>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Grupal 8am a 10am"> Domingo - Grupal 8am a 10am</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Grupal 10am a 12pm"> Domingo - Grupal 10am a 12pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Grupal 12pm a 2pm"> Domingo - Grupal 12pm a 2pm</label>
+                        <label><input type="checkbox" name="disponibilidad_turnos" value="Domingo - Grupal 2pm a 3pm"> Domingo - Grupal 2pm a 3pm</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4 – Requerimientos logísticos -->
+            <div class="form-section">
+                <h3>Sección 4 – Requerimientos logísticos</h3>
+                <div class="form-group">
+                    <label>9. ¿Vas a dar terapia corporal que requiere camilla?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="camilla" value="Sí, llevaré mi camilla" required> Sí, llevaré mi camilla</label>
+                        <label><input type="radio" name="camilla" value="No, no me es posible, requiero apoyo" required> No, no me es posible, requiero apoyo</label>
+                        <label><input type="radio" name="camilla" value="Otro" required> Otro: <input type="text" name="camilla_otro" class="rounded-lg shadow-sm ml-2"></label>
+                        <label><input type="radio" name="camilla" value="No aplica" required> No aplica</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>10. ¿Qué otros recursos necesitas?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="recursos" value="Mesa"> Mesa</label>
+                        <label><input type="checkbox" name="recursos" value="Sillas"> Sillas</label>
+                        <label><input type="checkbox" name="recursos" value="Yoga mats"> Yoga mats</label>
+                        <label><input type="checkbox" name="recursos" value="Equipo de sonido"> Equipo de sonido</label>
+                        <label><input type="checkbox" name="recursos" value="Otro"> Otro: <input type="text" name="recursos_otro" class="rounded-lg shadow-sm ml-2"></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>11. ¿Tu espacio requiere absoluto silencio?</label>
+                    <p class="text-sm text-gray-500 mb-2">*Favor tomar en cuenta: los espacios son en comunidad, solo tenemos un par de lugares en privacidad y serán asignados a quienes realmente lo requieran.</p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="silencio" value="Sí, absolutamente necesario" required> Sí, absolutamente necesario</label>
+                        <label><input type="radio" name="silencio" value="No, puedo adaptarme al ambiente compartido" required> No, puedo adaptarme al ambiente compartido</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>12. ¿En qué idioma es tu servicio?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="idioma" value="Español" required> Español</label>
+                        <label><input type="radio" name="idioma" value="Inglés" required> Inglés</label>
+                        <label><input type="radio" name="idioma" value="Bilingue" required> Bilingüe</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 5 – Apoyo adicional -->
+            <div class="form-section">
+                <h3>Sección 5 – Apoyo adicional</h3>
+                <div class="form-group">
+                    <label for="apoyo_adicional">13. ¿Necesitas algún apoyo específico para tu servicio? (ej: voluntario/a, material especial, etc.)</label>
+                    <textarea id="apoyo_adicional" name="apoyo_adicional" class="rounded-lg shadow-sm"></textarea>
+                </div>
+            </div>
+
+            <!-- Sección 6 – Comentarios finales -->
+            <div class="form-section">
+                <h3>Sección 6 – Comentarios finales</h3>
+                <div class="form-group">
+                    <label for="comentarios_finales">14. ¿Quieres compartir algo más que nos ayude a organizar mejor tu participación?</label>
+                    <textarea id="comentarios_finales" name="comentarios_finales" class="rounded-lg shadow-sm"></textarea>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-button">Enviar por Correo Electrónico</button>
+            <div id="message" class="hidden"></div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('participationForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Recopilar los datos del formulario
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            });
+            
+            // Formatear el mensaje
+            let message = "🎉 ¡Nueva pre-inscripción para Otoño en Equilibrio!\n\n";
+            message += "--- Datos de la persona ---\n";
+            message += `Nombre: ${data['nombre_completo'] || ''}\n`;
+            message += `Teléfono: ${data['telefono'] || ''}\n`;
+            message += `Correo: ${data['email'] || ''}\n`;
+            message += `Redes: ${data['redes'] || 'N/A'}\n\n`;
+
+            message += "--- Sobre el servicio ---\n";
+            message += `Servicio: ${data['servicio'] || ''}\n`;
+            message += `Descripción: ${data['descripcion'] || ''}\n`;
+            message += `Tipo: ${Array.isArray(data['tipo_servicio']) ? data['tipo_servicio'].join(', ') : data['tipo_servicio'] || 'N/A'}\n\n`;
+            
+            message += "--- Logística y Disponibilidad ---\n";
+            message += `Turnos seleccionados: ${Array.isArray(data['disponibilidad_turnos']) ? data['disponibilidad_turnos'].join(', ') : data['disponibilidad_turnos'] || 'No especificada'}\n`;
+            
+            // Manejar los campos "Otro" para camilla y recursos
+            const camillaOtro = document.querySelector('input[name="camilla_otro"]');
+            if (camillaOtro && camillaOtro.value) {
+                message += `Requiere camilla: ${camillaOtro.value}\n`;
+            } else {
+                message += `Requiere camilla: ${data['camilla'] || 'N/A'}\n`;
+            }
+
+            const recursosSeleccionados = Array.isArray(data['recursos']) ? data['recursos'].join(', ') : data['recursos'] || 'N/A';
+            const recursosOtro = document.querySelector('input[name="recursos_otro"]');
+            if (recursosOtro && recursosOtro.value) {
+                message += `Recursos necesarios: ${recursosSeleccionados}, Otro: ${recursosOtro.value}\n`;
+            } else {
+                message += `Recursos necesarios: ${recursosSeleccionados}\n`;
+            }
+
+            message += `Espacio requiere silencio: ${data['silencio'] || 'N/A'}\n`;
+            message += `Idioma del servicio: ${data['idioma'] || 'N/A'}\n\n`;
+
+            message += "--- Comentarios adicionales ---\n";
+            message += `Apoyo especial: ${data['apoyo_adicional'] || 'N/A'}\n`;
+            message += `Comentarios finales: ${data['comentarios_finales'] || 'N/A'}\n\n`;
+
+            // Codificar el mensaje para el cuerpo del URL
+            const encodedMessage = encodeURIComponent(message);
+            const encodedSubject = encodeURIComponent("Nueva Pre-inscripción para Otoño en Equilibrio");
+            
+            // Definir los correos de destino
+            // anabellapaulino@gmail.com es el correo principal
+            const toEmails = "anabellapaulino@gmail.com,castillo.m.420@gmail.com";
+
+            // Construir y abrir el enlace de correo electrónico
+            const mailtoUrl = `mailto:${toEmails}?subject=${encodedSubject}&body=${encodedMessage}`;
+            window.open(mailtoUrl, '_blank');
+        });
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `p-4 rounded-lg text-center font-bold ${type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
+            messageDiv.style.display = 'block';
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
